@@ -1,4 +1,4 @@
-# How to make a Traits Futures release
+# How to make a Traits Futures feature release
 
 These are notes on the steps involved in a making a Traits Futures release. Right now, Traits Futures is a fairly lightweight project, so we tend to make releases directly from the master branch (or *almost* directly from the master branch; see below for details).
 
