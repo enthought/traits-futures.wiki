@@ -44,9 +44,32 @@ These are the steps for a new feature release. Here we assume that the version n
   * `git add traits_futures/version.py`
   * `git commit -m "Bump version for release"`
   * `git push --set-upstream origin release/0.3.0`
-* Create a PR *against the release branch*, e.g., using `gh`: `gh pr create --base maint/0.3 --fill`
-* After appropriate levels of human and machine review, merge the PR: `gh pr merge release/0.3.0`
+* Create a PR *against the release branch*, e.g., using `gh`: `gh pr create --base maint/0.3 --fill --draft`. Note that we're not going to merge this PR: we're only making it a PR to get the benefit of the CI checks and human review.
+* After appropriate levels of human and machine review, *DO NOT MERGE the PR*!
 * Tag ...
+
+### Building gh-pages documentation
+
+* Install documentation packages: `pip install .[docs]`
+* Build the docs:
+  * `cd docs`
+  * `python -m sphinx -b html -d doctrees source build`
+  * `cd ..`
+* Checkout the gh-pages branch:
+  * `git checkout gh-pages`
+* Move the docs to a new directory, and stage the changes
+  * `mv docs/build 0.3`
+* Edit the top-level `index.html` file to add a reference to the new `0.3` docs; stage changes
+  * `git add 0.3`
+  * `git add index.html`
+* Create a PR
+  * `git commit -m "Update gh-pages documentation for the 0.3 release"`
+  * `git push --set-upstream origin gh-pages-0.3`
+  * `gh pr create --base gh-pages --fill`
+  * After appropriate levels of human and machine review, merge the PR: `gh pr merge gh-pages-0.3`
+
+
+
 
 
 
