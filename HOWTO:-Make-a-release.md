@@ -91,6 +91,7 @@ Following suitable reviews and tests, if all looks okay:
   * Enthought Portal
   * ets-users mailing list
   * Slack
+* Make a buildsystem request for new eggs.
 
 
 
