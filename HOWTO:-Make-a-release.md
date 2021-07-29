@@ -88,7 +88,9 @@ Following suitable reviews and tests, if all looks okay:
 ## Post release
 
 * Announce the release via all appropriate channels
-
+  * Enthought Portal
+  * ets-users mailing list
+  * Slack
 
 
 
