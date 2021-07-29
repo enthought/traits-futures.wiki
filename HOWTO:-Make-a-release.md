@@ -18,9 +18,9 @@ Ideally, the code in the `main` branch should never be that far away from being 
 
 Once you're satisfied that the code is in releasable state, move on to the release process.
 
-## Release steps
+## Release stage 1
 
-These are the steps for a new feature release. Here we assume that the version number for the release is 0.3.0.
+Here we assume that the version number for the release is 0.3.0.
 
 * On the main branch, bump the version number from "0.3.0.dev0" to "0.4.0.dev0"
   * `git checkout main`
@@ -31,7 +31,6 @@ These are the steps for a new feature release. Here we assume that the version n
   * `git push --set-upstream origin bump-version-for-continued-development`
   * `gh pr create --fill`
   * Await appropriate levels of human and machine review
-  * `gh pr merge bump-version-for-continued-development`
 
 * From the commit immediately before the version bump commit above on `main`, create a target branch for the release:
   * `git checkout main`  # assuming you haven't yet pulled in the new commit on main
@@ -46,7 +45,7 @@ These are the steps for a new feature release. Here we assume that the version n
   * `git push --set-upstream origin release/0.3.0`
 * Create a PR *against the release branch*, e.g., using `gh`: `gh pr create --base maint/0.3 --fill --draft`. Note that we're not going to merge this PR: we're only making it a PR to get the benefit of the CI checks and human review.
 * After appropriate levels of human and machine review, *DO NOT MERGE the PR*!
-* Tag ...
+* Prepare a draft release on the GitHub releases page
 
 ### Building gh-pages documentation
 
@@ -68,7 +67,27 @@ These are the steps for a new feature release. Here we assume that the version n
   * `gh pr create --base gh-pages --fill`
   * After appropriate levels of human and machine review, merge the PR: `gh pr merge gh-pages-0.3`
 
+## Release stage 2
 
+Following suitable reviews and tests, if all looks okay:
+
+* Tag the release, using an annotated tag
+  * Make sure you're on the `release/0.3.0` branch
+  * `git tag -a 0.3.0 -m "Release Traits Futures version 0.3.0"`
+  * `git push --tags`
+* Merge the PR against the main branch: 
+  * `gh pr merge bump-version-for-continued-development -s`
+* Merge the PR against gh-pages
+  * `gh pr merge gh-pages-0.3 -s`
+  * Check that the new documentation has been deployed at https://docs.enthought.com/traits-futures/
+* DO NOT MERGE the PR against the `maint/0.3` branch
+* Edit the release notes on GitHub and publish the release.
+* Check that the PyPI uploads workflow has successfully uploaded wheels and sdists to PyPI
+* Update Read the Docs config
+
+## Post release
+
+* Announce the release via all appropriate channels
 
 
 
