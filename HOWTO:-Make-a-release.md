@@ -87,7 +87,7 @@ Following suitable reviews and tests, if all looks okay:
 
 ## Post release
 
-* Announce the release via all appropriate channels
+* Announce the release via all appropriate channels. It's nice to acknowledge all contributors at this point. Get the list of contributors with: `git shortlog 0.2.0..HEAD -ns --group=author --group=trailer:co-authored-by`
   * Enthought Portal
   * ets-users mailing list
   * Slack
