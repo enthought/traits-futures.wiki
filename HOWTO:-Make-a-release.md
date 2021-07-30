@@ -54,8 +54,9 @@ Here we assume that the version number for the release is 0.3.0.
   * `cd docs`
   * `python -m sphinx -b html -d doctrees source build`
   * `cd ..`
-* Checkout the gh-pages branch:
+* Checkout the gh-pages branch, and create a new branch for the changes
   * `git checkout gh-pages`
+  * `git checkout -b gh-pages-0.3`
 * Move the docs to a new directory, and stage the changes
   * `mv docs/build 0.3`
 * Edit the top-level `index.html` file to add a reference to the new `0.3` docs; stage changes
